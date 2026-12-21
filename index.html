@@ -315,3 +315,23 @@ function startListening(fromAuto = false) {
 </script>
 </body>
 </html>
+.chips {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-height: 112px; /* लगभग 3 लाइन */
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+.chips.expanded {
+  max-height: 400px;
+}
+<button class="chip" id="moreChipsBtn" onclick="toggleChips()">और ▾</button>
+function toggleChips() {
+  const box = document.querySelector(".chips");
+  const btn = document.getElementById("moreChipsBtn");
+  const open = box.classList.toggle("expanded");
+  btn.innerText = open ? "कम ▴" : "और ▾";
+}
